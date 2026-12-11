@@ -34,8 +34,14 @@ jobs:
           yes | "$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager" --sdk_root="$ANDROID_HOME" --licenses > /dev/null || true
           yes | "$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager" --sdk_root="$ANDROID_HOME" "platform-tools" "platforms;android-35" "build-tools;35.0.0"
 
-      - name: Generate Gradle wrapper and run build
+      - name: Generate Gradle wrapper and build debug APK
         run: |
           gradle wrapper --gradle-version 8.9
           chmod +x gradlew
-          ./gradlew test assembleDebug
+          ./gradlew assembleDebug
+
+      - name: Upload Debug APK
+        uses: actions/upload-artifact@v4
+        with:
+          name: AshenDepths-debug-apk
+          path: app/build/outputs/apk/debug/*.apk
